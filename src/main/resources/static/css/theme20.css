@@ -1,0 +1,49 @@
+/* theme20.css — индивидуальный внешний CSS (фиолетовые акценты) */
+:root{
+  --bg:#0f0f18;
+  --card:#151526;
+  --text:#f2f2ff;
+  --muted:#c7c7d9;
+  --primary:#9d7dff;
+  --primary-2:#c17dff;
+  --danger:#ff6b6b;
+  --shadow: 0 10px 30px rgba(157,125,255,.15);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(135deg,#0b0b12,#131326 60%,#1a0f2a);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+h1,h2{margin:0 0 .5rem}
+h1{font-size:2rem}
+h2{font-size:1.25rem;color:var(--muted);font-weight:600}
+
+header{padding:24px;position:sticky;top:0;background:rgba(15,15,24,.6);backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,.06)}
+.subtitle{color:var(--muted)}
+.flash{margin-top:8px;display:inline-block;padding:8px 12px;border-radius:12px;background:rgba(157,125,255,.15);border:1px solid rgba(157,125,255,.35)}
+
+main{padding:24px;display:grid;gap:24px;grid-template-columns: 1fr}
+.form-card,.table-card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06)}
+
+.grid{display:grid;gap:16px;grid-template-columns: repeat(3, 1fr)}
+.field label{display:block;margin-bottom:6px;color:var(--muted);font-size:.9rem}
+.field input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e0e18;color:var(--text);outline:none}
+.field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(157,125,255,.15)}
+
+.error{margin-top:6px;color:#ffd1d1;font-size:.85rem}
+
+.actions{margin-top:14px;display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text);cursor:pointer;text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,var(--primary),var(--primary-2));border:none}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 10px;font-size:.9rem}
+.btn.danger{border-color:rgba(255,107,107,.4);color:#ffdede}
+.btn.danger:hover{background:rgba(255,107,107,.12)}
+
+.table-card table{width:100%;border-collapse:collapse;margin-top:10px}
+.table-card th,.table-card td{padding:10px;border-bottom:1px dashed rgba(255,255,255,.08);text-align:left}
+.row-actions{display:flex;gap:8px}
+.empty{color:var(--muted);text-align:center;}
+
+footer{padding:24px;color:var(--muted);text-align:center}
+@media (max-width: 900px){
+  .grid{grid-template-columns:1fr}
+}

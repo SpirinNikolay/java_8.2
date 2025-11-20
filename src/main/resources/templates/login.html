@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Вход — Публикации</title>
+  <link rel="stylesheet" th:href="@{/css/theme20.css}"/>
+</head>
+<body>
+<header>
+  <h1>Публикации</h1>
+  <p class="subtitle">СИСТЕМА УЧЕТА ПУБЛИКАЦИЙ</p>
+
+  <!-- сообщения Spring Security -->
+  <div th:if="${param.error}" class="flash">
+    Неверный логин или пароль
+  </div>
+  <div th:if="${param.logout}" class="flash">
+    Вы вышли из системы
+  </div>
+  <div th:if="${param.registered}" class="flash">
+    Регистрация успешна, теперь можно войти
+  </div>
+</header>
+
+<main>
+  <section class="form-card" style="max-width: 480px; margin: 0 auto;">
+    <h2>Вход в систему</h2>
+
+    <form th:action="@{/login}" method="post">
+      <div class="grid">
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Логин *</label>
+          <input type="text" name="username" placeholder="Ваш логин" required/>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Пароль *</label>
+          <input type="password" name="password" placeholder="Ваш пароль" required/>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Войти</button>
+        <a class="btn ghost" th:href="@{/register}">Регистрация</a>
+        <a class="btn ghost" th:href="@{/publications}">К публикациям</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+</body>
+</html>

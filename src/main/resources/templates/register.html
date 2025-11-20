@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Регистрация — Публикации</title>
+    <link rel="stylesheet" th:href="@{/css/theme20.css}"/>
+</head>
+<body>
+<header>
+    <h1>Публикации</h1>
+    <p class="subtitle">СИСТЕМА УЧЕТА ПУБЛИКАЦИЙ</p>
+</header>
+
+<main>
+    <section class="form-card" style="max-width: 520px; margin: 0 auto;">
+        <h2>Регистрация</h2>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div class="grid">
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label>Логин *</label>
+                    <input type="text" th:field="*{username}" placeholder="Придумайте логин"/>
+                    <div class="error" th:if="${#fields.hasErrors('username')}"
+                         th:errors="*{username}"></div>
+                </div>
+
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label>Пароль *</label>
+                    <input type="password" th:field="*{password}" placeholder="Придумайте пароль"/>
+                    <div class="error" th:if="${#fields.hasErrors('password')}"
+                         th:errors="*{password}"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn primary">Создать аккаунт</button>
+                <a class="btn ghost" th:href="@{/login}">Уже есть аккаунт</a>
+                <a class="btn ghost" th:href="@{/publications}">К публикациям</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

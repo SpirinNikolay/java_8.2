@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Публикации</title>
+    <link rel="stylesheet" th:href="@{/css/theme20.css}"/>
+</head>
+<body>
+<header>
+    <div class="header-top">
+        <div class="title-block">
+            <h1>Публикации</h1>
+            <p class="subtitle">СИСТЕМА УЧЕТА ПУБЛИКАЦИЙ</p>
+        </div>
+
+        <!-- Панель пользователя -->
+        <div class="user-bar">
+            <!-- Когда пользователь вошёл -->
+            <div sec:authorize="isAuthenticated()">
+                <span class="user-name" sec:authentication="name"></span>
+                <span class="user-roles" sec:authentication="principal.authorities"></span>
+
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="btn small">Выйти</button>
+                </form>
+            </div>
+
+            <!-- Когда пользователь не авторизован (на всякий случай) -->
+            <div sec:authorize="!isAuthenticated()">
+                <a class="btn small" th:href="@{/login}">Войти</a>
+                <a class="btn small ghost" th:href="@{/register}">Регистрация</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- флэш-сообщения -->
+    <div th:if="${msg}" class="flash" th:text="${msg}">Сообщение</div>
+</header>
+
+<main>
+    <!-- Форма добавления/редактирования — только для ADMIN -->
+    <section class="form-card" sec:authorize="hasRole('ADMIN')">
+        <h2 th:text="${editMode} ? 'Редактировать публикацию' : 'Добавить публикацию'"></h2>
+
+        <form th:action="${editMode} ? @{'/publications/' + ${publication.id}} : @{/publications}"
+              method="post" th:object="${publication}">
+            <div class="grid">
+                <div class="field">
+                    <label>Название *</label>
+                    <input type="text" th:field="*{title}" placeholder="Напр.: Efficient Data Pipelines"/>
+                    <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+                <div class="field">
+                    <label>Журнал *</label>
+                    <input type="text" th:field="*{journal}" placeholder="Напр.: Journal of Systems"/>
+                    <div class="error" th:if="${#fields.hasErrors('journal')}" th:errors="*{journal}"></div>
+                </div>
+                <div class="field">
+                    <label>Год *</label>
+                    <input type="number" th:field="*{year}" min="1900" max="2100" placeholder="2024"/>
+                    <div class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></div>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit" class="btn primary"
+                        th:text="${editMode} ? 'Сохранить' : 'Добавить'"></button>
+                <a class="btn ghost" th:href="@{/publications}" th:if="${editMode}">Отмена</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="table-card">
+        <h2>Все записи</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Журнал</th>
+                <th>Год</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p: ${publications}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.title}">Title</td>
+                <td th:text="${p.journal}">Journal</td>
+                <td th:text="${p.year}">2025</td>
+                <td class="row-actions">
+                    <!-- Кнопки редактирования/удаления только для ADMIN -->
+                    <div sec:authorize="hasRole('ADMIN')">
+                        <a class="btn small" th:href="@{'/publications/' + ${p.id} + '/edit'}">Править</a>
+                        <form th:action="@{'/publications/' + ${p.id} + '/delete'}"
+                              method="post"
+                              onsubmit="return confirm('Удалить запись?');">
+                            <button type="submit" class="btn small danger">Удалить</button>
+                        </form>
+                    </div>
+                    <!-- Для USER тут ничего не показываем -->
+                    <div sec:authorize="!hasRole('ADMIN')">
+                        &nbsp;
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(publications)}">
+                <td colspan="5" class="empty">Нет записей</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+</html>
